@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Simple Drawing App</title>
+<style>
+  body { margin: 0; }
+  #canvas { border: 1px solid #000; display: block; margin: 0 auto; }
+  #buttons { text-align: center; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<canvas id="canvas" width="400" height="400"></canvas>
+<div id="buttons">
+  <button onclick="clearCanvas()">Clear</button>
+  <button onclick="saveImage()">Save</button>
+</div>
+
+<script>
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  let drawing = false;
+
+  canvas.addEventListener('mousedown', () => { drawing = true; });
+  canvas.addEventListener('mouseup', () => { drawing = false; });
+  canvas.addEventListener('mouseout', () => { drawing = false; });
+  canvas.addEventListener('mousemove', draw);
+
+  function draw(e) {
+    if (!drawing) return;
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = 'blue';
+
+    ctx.lineTo(e.offsetX, e.offsetY);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(e.offsetX, e.offsetY);
+  }
+
+  function clearCanvas() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+
+  function saveImage() {
+    const dataURL = canvas.toDataURL('image/png');
+    // Send the image data to your server or handle it as needed
+    alert('Image saved! You can now upload it.');
+    // For demo, just open the image in a new tab:
+    window.open(dataURL);
+  }
+</script>
+
+</body>
+</html>
